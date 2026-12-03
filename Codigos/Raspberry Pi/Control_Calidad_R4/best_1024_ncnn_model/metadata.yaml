@@ -1,0 +1,24 @@
+description: Ultralytics best model trained on /content/Control-De-Calidad-R4-4/data.yaml
+author: Ultralytics
+date: '2026-10-30T05:12:25.682776-03:00'
+version: 8.4.172
+license: AGPL-3.0 License (https://ultralytics.com/license)
+docs: https://docs.ultralytics.com
+stride: 32
+task: detect
+head: Detect
+batch: 1
+imgsz:
+- 1024
+- 1024
+names:
+  0: base_azul
+  1: base_verde
+  2: bolita
+  3: centro_azul
+  4: centro_verde
+args:
+  batch: 1
+  quantize: null
+channels: 3
+end2end: false
