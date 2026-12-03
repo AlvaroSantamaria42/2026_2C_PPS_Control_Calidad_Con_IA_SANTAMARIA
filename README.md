@@ -28,7 +28,7 @@
 ## Introducción / Objetivo
 
 **Contexto:**  
-Práctica Profesional Supervisada realizada en el Laboratorio CIM de la Facultad de Ingeniería (UNLZ), en la Estación 4, sobre el robot manipulador SCORA ER-14. El sistema integra rutinas robóticas, una Raspberry Pi 4 conectada por Ethernet (`192.168.10.3`) y una webcam Logitech C930e junto a un servidor en PC para realizar inspección visual por inteligencia artificial sobre el palet con piezas.
+Práctica Profesional Supervisada realizada en el Laboratorio CIM de la Facultad de Ingeniería (UNLZ), en la Estación 4, sobre el robot manipulador SCORA ER-14. El sistema integra rutinas robóticas, una Raspberry Pi 4 conectada por Ethernet y una webcam Logitech C930e junto a un servidor en PC para realizar inspección visual por inteligencia artificial sobre el palet con piezas.
 
 **Problema a resolver:**  
 Realizar un sistema de control de calidad con camara, usando inteligencia artificial. Se debe verificar las piezas y bolitas de acero en el palet según el lote en la Estación 4 del Laboratorio CIM, evitando revisiones manuales lentas, adeams de la adaptacion del programa del robot SCORA ER-14.
@@ -60,10 +60,8 @@ Implementar y documentar un sistema de control de calidad con visión por inteli
 
 ## Brief
 
-**One-liner (1 frase):**  
 Control de calidad por visión con IA en la Estación 4 del Lab. CIM (SCORA ER-14, Raspberry Pi 4, webcam C930e y Flask) para revisar las piezas del palet según el lote, activar señales de aprobado/desaprobado y guardar reportes.
 
-**Elevator pitch (30 segundos):**  
 Este proyecto **2026_2C_PPS_Control_Calidad_Con_IA_SANTAMARIA** (tipo **PPS**, **2026** **2C**) automatiza la revisión de piezas y bolitas en la Estación 4 del Laboratorio CIM, corrige los problemas previos de poner 0 bolitas en `JOB01`, los choques al hacer *home* y la visibilidad de las piezas mediante ajustes en ACL y OnShape, detección con YOLOv8/NCNN en Raspberry Pi 4 y un servidor en Flask. Está pensado para el laboratorio y la cátedra, permitiendo validar cada lote contra lo esperado, sacar señales por GPIO y guardar un registro con fotos y JSON.
 
 ### Problema
@@ -72,12 +70,12 @@ Este proyecto **2026_2C_PPS_Control_Calidad_Con_IA_SANTAMARIA** (tipo **PPS**, *
 - **Impacto:** Armados menos confiables, movimientos trabados o con choques y sin historial automático de cada inspección.
 
 ### Solución propuesta
-- **Qué hace (features):**
+- **Qué hace:**
   - Saca una foto a `1920x1080` cuando llega la señal del palet, la recorta a `1024x1024` y corre el modelo `best_1024_ncnn_model` para detectar `base_azul`, `base_verde`, `bolita`, `centro_azul` y `centro_verde`.
   - Pide la receta del lote a `server.py`, compara lo detectado con lo pedido y manda el resultado y las fotos a la PC.
   - Levanta `GPIO 17` (3.3 V) si está APROBADO o `GPIO 27` (3.3 V) si está DESAPROBADO, y guarda en `reportes/` el JSON, la foto cruda y la foto anotada.
   - Suma la app `Camara` para juntar fotos del dataset, el ajuste de *home* y `JOB01`, y dos piezas 3D retocadas en OnShape con 3° de inclinación.
-- **Cómo lo hace (alto nivel):** Señal en `GPIO 22` → foto y recorte `1024x1024` en la Raspberry Pi 4 → detección NCNN y chequeo contra el lote en `server.py` → salida por `GPIO 17`/`27` y reporte guardado en la PC.
+- **Cómo lo hace:** Señal en `GPIO 22` → foto y recorte `1024x1024` en la Raspberry Pi 4 → detección NCNN y chequeo contra el lote en `server.py` → salida por `GPIO 17`/`27` y reporte guardado en la PC.
 - **Valor diferencial:** Resuelve tanto la parte de visión y reportes como los detalles físicos y del robot (`JOB01`, *home* y piezas de 3°) que complicaban el proceso en la estación.
 
 ### Alcance
@@ -91,11 +89,10 @@ Este proyecto **2026_2C_PPS_Control_Calidad_Con_IA_SANTAMARIA** (tipo **PPS**, *
 
 ### Estado del proyecto
 - **Madurez:** prototipo funcionando en estación.
-- **Qué funciona hoy:** `JOB01` con soporte para 0 bolitas, *home* sin choque, piezas 3D con 3°, conexión por Ethernet/SSH/VNC (`192.168.10.3`), captura con `Camara`, modelo NCNN `best_1024_ncnn_model`, scripts en Pi y PC, salidas GPIO 17/27 y guardado en `reportes/`.
-- **Próximos pasos:** Pasar la señal de llegada del palet por el PLC y poner optoacopladores para conectar bien con el PLC general.
+- **Qué funciona hoy:** programa del robot `JOB01`, piezas 3D, conexión por Ethernet/SSH/VNC, captura con `Camara`, modelo de IA Con YoloV8, scripts en Pi y PC, salidas GPIO 17/27.
 
 ### Demo rápida
-- **Video / GIF:** `MULTIMEDIA/demo.mp4` *(reemplazar por tu archivo si tiene otro nombre)*
+- Link Youtube: 
 - **Instrucciones express (2 minutos):**
   1) Conectar Raspberry Pi (`192.168.10.3`) y PC por Ethernet y arrancar `server.py` en la PC cargando el lote y las cantidades esperadas.
   2) Abrir `Control_Calidad_R4` en la Raspberry Pi, elegir la opción `1` y mandar el `1` a `GPIO 22` (o puentear con `GPIO 26` usando `pinctrl set 26 op dh`).
@@ -111,26 +108,23 @@ En la Raspberry Pi (`/home/admin/Desktop/Laboratorio C.I.M/Control_Calidad_R4`),
 
 ## Arquitectura del sistema
 
-**Entradas (sensores / señales):**
+**Entradas:**
 - Señal de llegada del palet en `GPIO 22` (simulada en pruebas con `GPIO 26` usando `pinctrl set 26 op dh`; falta conectar vía optoacopladores al PLC).
 - Foto tomada con la webcam Logitech C930e (`1920x1080`, recortada a `1024x1024`).
 - Datos del lote (ID y cantidades esperadas) cargados en `server.py` y pedidos por GET.
 
-**Procesamiento / Control:**
+**Procesamiento:**
 - Robot SCORA ER-14 en la Estación 4 del Lab. CIM programado en ACL (`JOB01` y rutinas de movimiento/palet).
 - Raspberry Pi 4 (`192.168.10.3`) corriendo `main.py`, `menu.py` y `cliente_api.py` con el modelo NCNN `best_1024_ncnn_model` (`1024x1024`).
 - PC corriendo `server.py` para manejar el lote y guardar los reportes.
 
-**Salidas (actuadores / señales):**
+**Salidas:**
 - `GPIO 17` en alto (3.3 V) si el lote queda APROBADO.
 - `GPIO 27` en alto (3.3 V) si el lote queda DESAPROBADO.
 - Envío POST a `server.py`, que arma en `reportes/` una carpeta con `datos_inspeccion.json`, `cruda.jpg` y `anotada.jpg`.
 
-**Interfaz (si aplica):**
+**Interfaz:**
 - Consola de `server.py` en la PC, menú en terminal de `Control_Calidad_R4` (`menu.py`) en la Raspberry Pi, ventana de inspección y app `Camara` para sacar fotos del dataset (`fotos_dataset`).
-
-> (Opcional) Insertar diagrama:
-![Diagrama de bloques](PLANOS/diagrama_bloques.png)
 
 ---
 
@@ -142,28 +136,22 @@ En la Raspberry Pi (`/home/admin/Desktop/Laboratorio C.I.M/Control_Calidad_R4`),
 - Webcam Logitech C930e conectada y la carpeta `best_1024_ncnn_model` en la Raspberry Pi.
 
 ### Instalación / Puesta en marcha
-1) Bajar o clonar el repo y poner `server.py` en la PC y los scripts de control/visión en `/home/admin/Desktop/Laboratorio C.I.M/Control_Calidad_R4` (o en `CODIGO/`).
+1) Bajar o clonar el repo y poner `server.py` en la PC y los scripts de control/visión en `/home/admin/Desktop/Laboratorio C.I.M/Control_Calidad_R4`.
 2) Revisar la conexión Ethernet y entrar por SSH (`ssh admin@192.168.10.3`) o RealVNC (`192.168.10.3`, usuario `admin`, clave `admin`).
-3) Convertir `best.pt` a `best_1024_ncnn_model` con `exportar_best.pt` si cambiaste de modelo.
-4) Iniciar `server.py` en la PC y abrir `Control_Calidad_R4` en la Raspberry Pi para hacer una prueba.
+3) Iniciar `server.py` en la PC y abrir `Control_Calidad_R4` en la Raspberry Pi para hacer una prueba.
 
 ### Uso
 - **Modo normal:** Levantar `server.py` en la PC, poner el ID del lote y las cantidades de `base_azul`, `base_verde`, `bolita`, `centro_azul` y `centro_verde` (`0` si no lleva bolitas). Después abrir `Control_Calidad_R4` en la Raspberry Pi, elegir la opción `1` (`Iniciar línea de producción (Esperar PLC)`) y esperar la señal en `GPIO 22`. Para cambiar de lote, tocar `ENTER` en la ventana de `server.py`.
-- **Calibración:** Entrar a la opción `2` (`Configuración del sistema (Cámara e IA)`) o correr `menu.py` para ajustar video, recorte, enfoque y modelo en `configuracion.json`, y usar la app `Camara` (`/home/admin/Desktop/Laboratorio C.I.M/Camara`) para guardar fotos en `fotos_dataset` tocando zoom, X/Y y enfoque.
-- **Notas:** Mientras no estén puestos los optoacopladores al PLC, se puede probar uniendo `GPIO 22` con `GPIO 26` y corriendo `pinctrl set 26 op dh` en otra consola. La foto sale a `1920x1080`, se recorta a `1024x1024` y se analiza con `best_1024_ncnn_model`.
-
-### Troubleshooting
-- **Problema:** No se comunican la PC y la Raspberry Pi (`192.168.10.3`) → **Solución:** Mirar el cable Ethernet, la red de la PC y que `server.py` esté andando; probar con `ping 192.168.10.3` o `ssh admin@192.168.10.3`.
-- **Problema:** Se queda en `ESPERANDO SENAL DEL PLC...` → **Solución:** Revisar la señal en `GPIO 22` (o el puente con `GPIO 26` y `pinctrl set 26 op dh` si estás simulando).
+- **Notas:** Mientras no estén puestos los optoacopladores al PLC, se puede probar uniendo `GPIO 22` con `GPIO 26` y corriendo `pinctrl set 26 op dh` en otra consola.
 
 ---
 
 ## Tecnologías utilizadas
-- **Robótica / Control:** SCORA ER-14, ACL (`JOB01`), Raspberry Pi 4 (`192.168.10.3`, GPIO 17, 22, 26 y 27), OnShape (2 piezas 3D con 3°).
-- **Electrónica:** Webcam Logitech C930e, GPIO de Raspberry Pi 4 (falta sumar optoacopladores al PLC).
+- **Robótica / Control:** SCORA ER-14, ACL (`JOB01`), Raspberry Pi 4 (`192.168.10.3`, GPIO 17, 22, 26 y 27).
+- **Electrónica:** Webcam Logitech C930e, GPIO de Raspberry Pi 4.
 - **Programación:** Python (`main.py`, `menu.py`, `cliente_api.py`, `exportar_best.pt`, `server.py` y archivos de `Camara`), ACL.
-- **Plataformas / Tools:** Git / GitLab, SSH, RealVNC, Roboflow, Google Colab (GPU T4).
-- **IA:** Ultralytics YOLOv8 (`best.pt`) pasado a NCNN (`best_1024_ncnn_model`, `1024x1024`) para `base_azul`, `base_verde`, `bolita`, `centro_azul` y `centro_verde`.
+- **Plataformas / Tools:** Git / GitLab, SSH, RealVNC, Roboflow, Google Colab.
+- **IA:** Ultralytics YOLOv8
 
 ---
 
@@ -172,10 +160,10 @@ En la Raspberry Pi (`/home/admin/Desktop/Laboratorio C.I.M/Control_Calidad_R4`),
 | Componente | Cantidad | Modelo / Especificación | Función |
 |---|---:|---|---|
 | Robot | 1 | SCORA ER-14 (Estación 4, Lab. CIM) | Mover el palet, armar y correr rutinas ACL (`JOB01`) |
-| Placa de control | 1 | Raspberry Pi 4 (`192.168.10.3`, con ventilación) | Manejar el ciclo, sacar fotos, correr NCNN y usar GPIO |
+| Placa de control | 1 | Raspberry Pi 4 | Manejar la IA, sacar fotos, correr NCNN y usar GPIO |
 | Webcam | 1 | Logitech C930e | Sacar fotos del palet (`1920x1080` y dataset) |
 | PC | 1 | Equipo por Ethernet corriendo `server.py` | Cargar el lote y guardar los reportes |
-| Piezas y bolitas | 1 set | `base_azul`, `base_verde`, `bolita`, `centro_azul`, `centro_verde` | Conjunto a revisar (incluye 2 piezas 3D ajustadas a 3° en OnShape) |
+| Piezas y bolitas | 1 set | `base_azul`, `base_verde`, `bolita`, `centro_azul`, `centro_verde` | Forman parte de la pieza a controlar |
 
 ---
 
