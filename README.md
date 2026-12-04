@@ -25,7 +25,7 @@
 
 ---
 
-[demostracion.gif](https://github.com/AlvaroSantamaria42/2026_2C_PPS_Control_Calidad_Con_IA_SANTAMARIA/blob/main/Multimedia/Video/demostracion.gif)
+![demostracion.gif](https://github.com/AlvaroSantamaria42/2026_2C_PPS_Control_Calidad_Con_IA_SANTAMARIA/blob/main/Multimedia/Video/demostracion.gif)
 
 ## Introducción / Objetivo
 
