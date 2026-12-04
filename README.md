@@ -19,9 +19,9 @@
 - [x] Brief completo (one-liner + pitch + problema + solución + alcance + estado)
 - [x] Instrucciones de uso reproducibles
 - [x] Lista de componentes con cantidades y modelos
-- [ ] Esquemáticos/planos adjuntos en `PLANOS/`
-- [ ] Fotos / video demostración en `MULTIMEDIA/`
-- [ ] Informe PDF en `INFORMES/`
+- [x] Esquemáticos/planos adjuntos en `PLANOS/`
+- [x] Fotos / video demostración en `MULTIMEDIA/`
+- [x] Informe PDF en `INFORMES/`
 
 ---
 
