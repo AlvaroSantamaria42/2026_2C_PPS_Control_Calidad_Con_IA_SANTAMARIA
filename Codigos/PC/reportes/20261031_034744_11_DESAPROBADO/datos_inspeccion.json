@@ -1,0 +1,86 @@
+{
+    "id_lote": "11",
+    "estado": "DESAPROBADO",
+    "fecha_hora": "20261031_034744",
+    "ms": 1048,
+    "esperado": {
+        "base_azul": 1,
+        "base_verde": 1,
+        "bolita": 1,
+        "centro_azul": 1
+    },
+    "detectado": [
+        {
+            "pieza": "base_verde",
+            "confiabilidad": 95.85
+        },
+        {
+            "pieza": "base_azul",
+            "confiabilidad": 95.45
+        },
+        {
+            "pieza": "centro_azul",
+            "confiabilidad": 94.72
+        },
+        {
+            "pieza": "bolita",
+            "confiabilidad": 87.49
+        },
+        {
+            "pieza": "bolita",
+            "confiabilidad": 83.9
+        },
+        {
+            "pieza": "bolita",
+            "confiabilidad": 83.83
+        },
+        {
+            "pieza": "bolita",
+            "confiabilidad": 83.27
+        },
+        {
+            "pieza": "bolita",
+            "confiabilidad": 83.13
+        },
+        {
+            "pieza": "bolita",
+            "confiabilidad": 82.71
+        },
+        {
+            "pieza": "bolita",
+            "confiabilidad": 82.48
+        },
+        {
+            "pieza": "bolita",
+            "confiabilidad": 82.14
+        },
+        {
+            "pieza": "bolita",
+            "confiabilidad": 82.12
+        },
+        {
+            "pieza": "bolita",
+            "confiabilidad": 82.09
+        },
+        {
+            "pieza": "bolita",
+            "confiabilidad": 80.85
+        },
+        {
+            "pieza": "bolita",
+            "confiabilidad": 80.19
+        },
+        {
+            "pieza": "bolita",
+            "confiabilidad": 79.34
+        },
+        {
+            "pieza": "bolita",
+            "confiabilidad": 78.93
+        },
+        {
+            "pieza": "bolita",
+            "confiabilidad": 78.22
+        }
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "id_lote": "13",
+    "estado": "DESAPROBADO",
+    "fecha_hora": "20261031_042518",
+    "ms": 1110,
+    "esperado": {
+        "base_azul": 1,
+        "base_verde": 1,
+        "bolita": 2,
+        "centro_azul": 1
+    },
+    "detectado": []
+}

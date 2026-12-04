@@ -1,0 +1,34 @@
+{
+    "id_lote": "99",
+    "estado": "APROBADO",
+    "fecha_hora": "20261031_062740",
+    "ms": 1052,
+    "esperado": {
+        "base_azul": 1,
+        "base_verde": 1,
+        "bolita": 2,
+        "centro_verde": 1
+    },
+    "detectado": [
+        {
+            "pieza": "centro_verde",
+            "confiabilidad": 96.79
+        },
+        {
+            "pieza": "base_azul",
+            "confiabilidad": 95.44
+        },
+        {
+            "pieza": "base_verde",
+            "confiabilidad": 95.13
+        },
+        {
+            "pieza": "bolita",
+            "confiabilidad": 82.07
+        },
+        {
+            "pieza": "bolita",
+            "confiabilidad": 80.1
+        }
+    ]
+}
