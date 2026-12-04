@@ -181,8 +181,9 @@ En la Raspberry Pi (`/home/admin/Desktop/Laboratorio C.I.M/Control_Calidad_R4`),
 ## Estructura del repositorio
 - `CODIGO/` — Scripts y archivos del proyecto (`server.py`, códigos de la Pi, `Camara` y exportación NCNN).
 - `MULTIMEDIA/` — Fotos y videos de la estación, pruebas y demo.
-- `PLANOS/` — Diagramas y archivos CAD/3D.
-- `INFORMES/` — Informe de la PPS (`Informe.pdf`) y demás documentos.
+- `PLANOS/` — Diagramas y archivos CAD-3D.
+- `INFORMES/` — Informe de la PPS (`Informe.pdf`) y Guia Roboflow.
+- `Datasheet/` — Documentos consultados para el proyecto.
 
 ---
 
@@ -197,6 +198,6 @@ Uso académico — Facultad de Ingeniería, Universidad Nacional de Lomas de Zam
 
 ---
 
-## About (descripción corta del repositorio)
+## Sistema de control de calidad por visión artificial en la Estación 4 del Lab. CIM (robot SCORA ER-14, Raspberry Pi 4, webcam C930e y servidor en Flask) para validar lotes de piezas, sacar señales por GPIO y guardar reportes con fotos y JSON.
 
 **PPS — 2026_2C_PPS_Control_Calidad_Con_IA_SANTAMARIA — FI-UNLZ — 2026 2C — Santamaria**
