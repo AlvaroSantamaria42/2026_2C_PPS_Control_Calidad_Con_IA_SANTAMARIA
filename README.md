@@ -183,7 +183,6 @@ En la Raspberry Pi (`/home/admin/Desktop/Laboratorio C.I.M/Control_Calidad_R4`),
 - `CODIGO/` — Scripts y archivos del proyecto (`server.py`, códigos de la Pi, `Camara` y exportación NCNN).
 - `MULTIMEDIA/` — Fotos y videos de la estación, pruebas y demo.
 - `PLANOS/` — Diagramas y archivos CAD/3D.
-- `DATASHEET/` — Hojas de datos y especificaciones.
 - `INFORMES/` — Informe de la PPS (`Informe.pdf`) y demás documentos.
 
 ---
