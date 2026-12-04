@@ -167,9 +167,8 @@ En la Raspberry Pi (`/home/admin/Desktop/Laboratorio C.I.M/Control_Calidad_R4`),
 
 ---
 
-## Esquemáticos / Planos
-- Diagrama de bloques del sistema → `PLANOS/diagrama_bloques.png`
-- Piezas 3D con inclinación de 3° en OnShape → `PLANOS/piezas_3d_onshape.step`
+## Planos
+- Piezas 3D con inclinación de 3° en OnShape → `PLANOS`
 
 ---
 
