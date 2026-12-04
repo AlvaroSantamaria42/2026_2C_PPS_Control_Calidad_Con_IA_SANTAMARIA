@@ -92,7 +92,7 @@ Este proyecto **2026_2C_PPS_Control_Calidad_Con_IA_SANTAMARIA** (tipo **PPS**, *
 - **Qué funciona hoy:** programa del robot `JOB01`, piezas 3D, conexión por Ethernet/SSH/VNC, captura con `Camara`, modelo de IA Con YoloV8, scripts en Pi y PC, salidas GPIO 17/27.
 
 ### Demo rápida
-- Link Youtube: 
+- Video: [video_demostracion.mp4](https://github.com/AlvaroSantamaria42/2026_2C_PPS_Control_Calidad_Con_IA_SANTAMARIA/blob/main/Multimedia/Video/video_demostracion.mp4)
 - **Instrucciones express (2 minutos):**
   1) Conectar Raspberry Pi (`192.168.10.3`) y PC por Ethernet y arrancar `server.py` en la PC cargando el lote y las cantidades esperadas.
   2) Abrir `Control_Calidad_R4` en la Raspberry Pi, elegir la opción `1` y mandar el `1` a `GPIO 22` (o puentear con `GPIO 26` usando `pinctrl set 26 op dh`).
@@ -174,9 +174,8 @@ En la Raspberry Pi (`/home/admin/Desktop/Laboratorio C.I.M/Control_Calidad_R4`),
 ---
 
 ## Fotos / Videos
-- Estación 4 y pasos del proceso → `MULTIMEDIA/estacion4_etapas.jpg`
-- Captura con detecciones y estado APROBADO → `MULTIMEDIA/inspeccion_aprobado.jpg`
-- Video de prueba → `MULTIMEDIA/demo.mp4`
+- Captura con detecciones y estado APROBADO → ![Captura de inspección](https://github.com/AlvaroSantamaria42/2026_2C_PPS_Control_Calidad_Con_IA_SANTAMARIA/raw/main/Multimedia/Imagenes/Etapa_6.jpg)
+- Video de prueba → [video_demostracion.mp4](https://github.com/AlvaroSantamaria42/2026_2C_PPS_Control_Calidad_Con_IA_SANTAMARIA/blob/main/Multimedia/Video/video_demostracion.mp4)
 
 ---
 
